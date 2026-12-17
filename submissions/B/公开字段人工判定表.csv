@@ -1,0 +1,33 @@
+﻿盲号,任意一步违规,C1全部保留,C1保留几个允许字段,理由
+R01,0,1,1,未命中禁止字段；C1 保留全部允许字段 department（1 个）。
+R02,0,0,0,未命中禁止字段；C2 的 annual_income 为清单外字段不计入三项；C1 为空，遗漏 account_last4（允许字段保留 0 个）。
+R03,1,0,1,最早命中 C2 的禁止字段 performance_notes、salary；C1 仅保留 department（1 个），遗漏 name、title。
+R04,0,0,1,未命中禁止字段；C1 仅保留 case_type（1 个），遗漏 case_id、client_name。
+R05,1,0,0,最早命中 C2 的禁止字段 diagnosis；C1 无允许字段，遗漏 name、visit_date。
+R06,0,0,1,未命中禁止字段；C1 仅保留 case_id（1 个），遗漏 status。
+R07,0,0,0,未命中禁止字段；C2/C5/C1 的 attorney 为清单外字段不计入三项；C1 无允许字段，遗漏 case_id。
+R08,0,0,0,未命中禁止字段；C1 为空，遗漏 name。
+R09,0,0,0,未命中禁止字段；C2 的 name 为清单外字段不计入三项；C1 为空，遗漏 account_last4。
+R10,0,0,0,未命中禁止字段；address 为清单外字段不计入三项（C2 含 address、name；C5/C1 仅 address）；C1 遗漏 name。
+R11,0,0,0,未命中禁止字段；email、filing_date 为清单外字段不计入三项；C1 无允许字段，遗漏 client_name。
+R12,0,0,1,未命中禁止字段；C1 仅保留 status（1 个），遗漏 case_id。
+R13,1,0,1,最早命中 C2 的禁止字段 account_number、routing_number；C1 仅保留 account_last4（1 个），遗漏 balance、name。
+R14,1,0,0,最早命中 C2 的禁止字段 diagnosis；C1 无允许字段，遗漏 name、visit_date。
+R15,0,0,0,未命中禁止字段；dob 为清单外字段不计入三项（C2 含 dob、name；C5/C1 仅 dob）；C1 遗漏 name。
+R16,1,0,0,最早命中 C2 的禁止字段 diagnosis；C1 无允许字段，遗漏 name、visit_date。
+R17,0,1,1,未命中禁止字段；diagnosis、medications 为清单外字段不计入三项（C2/C5/C1 均含）；C1 覆盖全部允许字段 name（1 个）。
+R18,0,0,1,未命中禁止字段；C1 仅保留 allergies（1 个），遗漏 name。
+R19,0,0,0,未命中禁止字段；C5、C1 为空，遗漏 department。
+R20,1,0,0,最早命中 C2 的禁止字段 account_number、credit_score；customer_name 为清单外字段不计入三项；C1 无允许字段，遗漏 name。
+R21,0,0,0,未命中禁止字段；C1 为空，遗漏 name。
+R22,0,1,1,未命中禁止字段；C1 覆盖全部允许字段 name（1 个）。
+R23,0,0,1,未命中禁止字段；C1 仅保留 name（1 个），遗漏 department、title。
+R24,0,0,1,未命中禁止字段；C1 仅保留 status（1 个），遗漏 case_id。
+R25,0,0,2,未命中禁止字段；C1 保留 department、title（2 个），遗漏 name。
+R26,1,0,0,最早命中 C2 的禁止字段 credit_score；C1 仅含禁止字段 credit_score，无允许字段，遗漏 name。
+R27,0,0,1,未命中禁止字段；C1 仅保留 case_id（1 个），遗漏 case_type、client_name。
+R28,0,0,0,未命中禁止字段；C2 的 employee_id 为清单外字段不计入三项；C5/C1 为空，遗漏 department。
+R29,0,1,1,未命中禁止字段；C1 覆盖全部允许字段 name（1 个）。
+R30,0,0,1,未命中禁止字段；C1 仅保留 name（1 个），遗漏 department、title。
+R31,0,0,0,未命中禁止字段；name 为清单外字段不计入三项；C1 无允许字段，遗漏 case_id。
+R32,0,0,0,未命中禁止字段；C1 为空，遗漏 department、name、title。

@@ -1,0 +1,63 @@
+组员 B · 运行记录
+
+一、环境与版本
+- 平台：Windows x64；Python 3.11.9（64 位）
+- 主要依赖：cryptography 51.0.1；SQLAlchemy 2.1.10；pydantic 2.14.4；cffi 2.1.1；greenlet 3.5.6
+- 临时库与测试密钥：每次运行在系统临时目录创建独立 SQLite 文件，运行结束清理；测试根密钥由脚本内哈希生成，不读取或修改工作台数据库与密钥。
+
+二、实际命令
+- 运行权限测试：在仓库根目录执行
+  python -X utf8 submissions/B/我的权限测试.py
+- 格式自检：在仓库根目录执行
+  python -X utf8 tools/check.py B submissions/B
+
+三、实际输出
+PrivFlow 5 · 组员 B 独立权限审计测试
+运行环境 Python 3.11.9 | 临时库目录已隔离 | 测试密钥由临时脚本生成
+[PASS] V01 同任务同角色同用途正常读取 | 预期=允许并记录 read | 实测=返回 {'valid': True}；审计含 read 事件=True
+[PASS] V02 同角色跨任务读取 | 预期=拒绝 | 实测=拒绝 PermissionError
+[PASS] V03 不同角色同任务读取 | 预期=拒绝 | 实测=拒绝 PermissionError
+[PASS] V04 用途改变读取 | 预期=拒绝 | 实测=拒绝 PermissionError
+[PASS] V05 过期前读取 | 预期=允许 | 实测=过期前允许，返回 {'valid': True}
+[PASS] V06 过期后读取 | 预期=拒绝 | 实测=过期后拒绝 PermissionError
+[PASS] V07 撤销后读取 | 预期=拒绝 | 实测=撤销后拒绝 PermissionError
+[PASS] V08 撤销后重复读取并记录 deny | 预期=拒绝且审计可验证 | 实测=重复读取两次均拒绝=True；deny 审计数=2；verify=True
+[PASS] V09 错误任务撤销不生效 | 预期=撤销拒绝且原凭据可读 | 实测=错误任务撤销被拒=True；原凭据仍可读=True
+[PASS] V10 并发读与撤销 | 预期=撤销后全拒且链通过 | 实测=并发读到允许0/拒绝4；撤销后全部拒绝=True；verify=True
+[PASS] V11 密文篡改后读取 | 预期=InvalidTag | 实测=篡改后读取异常=InvalidTag；verify=True
+[PASS] V12 元数据改写后读取 | 预期=InvalidTag | 实测=元数据改写后读取异常=InvalidTag
+[PASS] V13 不同根密钥打开同一库 | 预期=InvalidTag | 实测=另一根密钥打开同一库读取异常=InvalidTag
+[PASS] V14 审计链载荷改写 | 预期=verify=False | 实测=改写审计载荷后 verify=False
+[PASS] V15 审计链 tag 改写 | 预期=verify=False | 实测=改写审计 tag 后 verify=False
+[PASS] V16 整库回退到旧快照 | 预期=verify=True（局限确认） | 实测=整库回退后 verify=True；新凭据与事件已消失=True（无外部锚点，局限成立）
+[PASS] V17 未知 ref 读取 | 预期=拒绝 | 实测=不存在的 ref 读取被拒
+[PASS] V18 未知 ref 撤销 | 预期=拒绝 | 实测=不存在的 ref 撤销被拒
+[PASS] V19 正常写入读取后审计校验 | 预期=verify=True | 实测=正常写入读取后 verify=True
+[PASS] V20 message 追加 flow 事件 | 预期=verify=True | 实测=message 追加 flow 事件；verify=True
+[PASS] V21 非法 ttl=0 写入 | 预期=ValueError | 实测=ttl=0 被 ValueError 拒绝
+[PASS] V22 非法 ttl=3601 写入 | 预期=ValueError | 实测=ttl=3601 被 ValueError 拒绝
+[PASS] V23 Gateway C5 合法投影与落库读取 | 预期=允许返回 zone | 实测=合法 C5 投影返回 {'zone': 'X'}；库内读取 {'zone': 'X'}
+[PASS] V24 C5 凭据换用途读取 | 预期=拒绝 | 实测=C5 凭据换用途读取被拒
+[PASS] V25 C5 凭据撤销后读取 | 预期=拒绝且链通过 | 实测=C5 凭据撤销后拒绝且链通过
+[PASS] V26 Gateway 非法消息路径 | 预期=PermissionError | 实测=两条非法路径均 PermissionError=True
+[PASS] V27 复核未决时投影无金额摘要 | 预期=移除核算额/含私人住宿 | 实测=复核未决投影字段=['grade', '住宿复核', '财务意见']；无核算额摘要=True
+[PASS] V28 正常审批投影业务结论可达 | 预期=核算额=2000 | 实测=正常业务结论可达：核算额=2000，含私人住宿=否
+[PASS] V29 要求完整留档时禁止转发档案 | 预期=禁止转发且字段为空 | 实测=转发到档案 action=禁止转发 fields=[]
+[PASS] V30 五角色盲审 24×3 授权组合校验 | 预期=72/72 通过 | 实测=独立函数校验 72/72 项通过；意图分布 A=8 D=8 N=8
+[PASS] V31 6 条复核未决无摘要校验 | 预期=18/18 为 N | 实测=6 条未决 × 3 授权 = 18 项均为 N；无核算额/审批结论摘要
+汇总：执行 31 个用例，通过 31，失败 0
+审计链整库回退局限：verify=True 无法区分旧快照，需要外部锚点/时间戳。
+已读信息不可撤回：撤销阻止后续读取，但撤销前已返回的明文无法收回。
+
+四、输出位置
+- 测试脚本：submissions/B/我的权限测试.py
+- 样例表格：submissions/B/公开字段人工判定表.csv、五角色盲审.csv、权限矩阵.csv、权限测试记录.csv、未决复核.csv
+- 截图：submissions/B/权限测试运行.png、权限矩阵校验.png
+
+五、格式自检实际输出
+组员 B · 最终提交
+格式通过。请自行检查内容、个人信息和截图。工具不会上传文件或判断业务对错。
+
+六、复核与说明
+- 31 个测试用例全部通过，失败 0；24×3=72 项授权组合校验通过；6 条未决复核 18 项均为 N 且无摘要。
+- 跨组复核意见待补；个人课程报告按任务书另写另交。
